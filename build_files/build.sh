@@ -32,10 +32,11 @@ curl -fsSL https://mise.run | MISE_INSTALL_PATH=/usr/bin/mise sh \
             && rm -rf /root/.local/share/mise /root/.local/bin/mise
 
 # Install AdwaitaMono Nerd Font
-mkdir -p /usr/share/fonts/nerd-fonts/AdwaitaMono
-curl -fsSL https://github.com \
-  | tar -xJ -C /usr/share/fonts/nerd-fonts/AdwaitaMono --wildcards '*.ttf'
-fc-cache -fv /usr/share/fonts/nerd-fonts
+NERD_FONT_REPO="ryanoasis/nerd-fonts"
+FONT_NAME="AdwaitaMono"
+mkdir -p "/usr/share/fonts/nerd-fonts/${FONT_NAME}"
+curl -fsSL "https://github.com/${NERD_FONT_REPO}/releases/latest/download/${FONT_NAME}.tar.xz" \
+  | tar -xJ -C "/usr/share/fonts/nerd-fonts/${FONT_NAME}" --wildcards '*.ttf'
 
 
 #### Example for enabling a System Unit File
