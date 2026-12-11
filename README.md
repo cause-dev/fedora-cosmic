@@ -5,6 +5,7 @@ This repository is meant to be a template for building your own custom [bootc](h
 # Community
 
 If you have questions about this template after following the instructions, try the following spaces:
+
 - [Universal Blue Forums](https://universal-blue.discourse.group/)
 - [Universal Blue Discord](https://discord.gg/8RZGC3uFzA)
 - [bootc discussion forums](https://github.com/bootc-dev/bootc/discussions) - This is not an Universal Blue managed space, but is an excellent resource if you run into issues with building bootc images.
@@ -19,6 +20,7 @@ If you prefer instructions in video form, TesterTech created an excellent tutori
 ## Step 0: Prerequisites
 
 These steps assume you have the following:
+
 - A Github Account
 - A machine running a bootc image (e.g. Bazzite, Bluefin, Aurora, or Fedora Atomic)
 - Experience installing and using CLI programs
@@ -43,7 +45,7 @@ Once you have the repository on your local drive, proceed to the next step.
 
 ### Step 2a: Creating a Cosign Key
 
-Container signing is important for end-user security and is enabled on all Universal Blue images. By default the image builds *will fail* if you don't.
+Container signing is important for end-user security and is enabled on all Universal Blue images. By default the image builds _will fail_ if you don't.
 
 First, install the [cosign CLI tool](https://edu.chainguard.dev/open-source/sigstore/cosign/how-to-install-cosign/#installing-cosign-with-the-cosign-binary)
 With the cosign tool installed, run inside your repo folder:
@@ -55,7 +57,7 @@ COSIGN_PASSWORD="" cosign generate-key-pair
 The signing key will be used in GitHub Actions and will not work if it is password protected.
 
 > [!WARNING]
-> Be careful to *never* accidentally commit `cosign.key` into your git repo. If this key goes out to the public, the security of your repository is compromised.
+> Be careful to _never_ accidentally commit `cosign.key` into your git repo. If this key goes out to the public, the security of your repository is compromised.
 
 Next, you need to add the key to GitHub. This makes use of GitHub's secret signing system.
 
@@ -95,6 +97,7 @@ You can find more Universal Blue images on the [packages page](https://github.co
 </details>
 
 If you don't know which image to pick, choosing the one your system is currently on is the best bet for a smooth transition. To find out what image your system currently uses, run the following command:
+
 ```bash
 sudo bootc status
 ```
@@ -143,18 +146,20 @@ Check [akmods hardware support](https://github.com/ublue-os/akmods#nvidia-hardwa
 Change the `IMAGE_NAME` and `REPO_ORGANIZATION` variable inside the `image-template.env`
 
 To commit and push all the files changed and added in step 2 into your Github repository:
+
 ```bash
 git add Containerfile image-template.env cosign.pub
 git commit -m "Initial Setup"
 git push
 ```
-Once pushed, go look at the Actions tab on your Github repository's page.  The green checkmark should be showing on the top commit, which means your new image is ready!
+Once pushed, go look at the Actions tab on your Github repository's page. The green checkmark should be showing on the top commit, which means your new image is ready!
 
 ## Step 3: Switch to Your Image
 
 From your bootc system, run the following command substituting in your Github username and image name where noted.
+
 ```bash
-sudo bootc switch ghcr.io/<username>/<image_name>
+sudo bootc switch ghcr.io/cause-dev/fedora-cosmic:latest
 ```
 This should queue your image for the next reboot, which you can do immediately after the command finishes. You have officially set up your custom image! See the following section for an explanation of the important parts of the template for customization.
 
@@ -185,12 +190,13 @@ The [build-disk.yml](./.github/workflows/build-disk.yml) Github Actions workflow
 1. Modify `disk_config/iso.toml` to point to your custom container image before generating an ISO image.
 2. If you changed your image name from the default in `build.yml` then in the `build-disk.yml` file edit the `IMAGE_REGISTRY`, `IMAGE_NAME` and `DEFAULT_TAG` environment variables with the correct values. If you did not make changes, skip this step.
 3. Finally, if you want to upload your disk images to S3 then you will need to add your S3 configuration to the repository's Action secrets. This can be found by going to your repository settings, under `Secrets and Variables` -> `Actions`. You will need to add the following
-  - `S3_PROVIDER` - Must match one of the values from the [supported list](https://rclone.org/s3/)
-  - `S3_BUCKET_NAME` - Your unique bucket name
-  - `S3_ACCESS_KEY_ID` - It is recommended that you make a separate key just for this workflow
-  - `S3_SECRET_ACCESS_KEY` - See above.
-  - `S3_REGION` - The region your bucket lives in. If you do not know then set this value to `auto`.
-  - `S3_ENDPOINT` - This value will be specific to the bucket as well.
+
+- `S3_PROVIDER` - Must match one of the values from the [supported list](https://rclone.org/s3/)
+- `S3_BUCKET_NAME` - Your unique bucket name
+- `S3_ACCESS_KEY_ID` - It is recommended that you make a separate key just for this workflow
+- `S3_SECRET_ACCESS_KEY` - See above.
+- `S3_REGION` - The region your bucket lives in. If you do not know then set this value to `auto`.
+- `S3_ENDPOINT` - This value will be specific to the bucket as well.
 
 Once the workflow is done, you'll find the disk images either in your S3 bucket or as part of the summary under `Artifacts` after the workflow is completed.
 
@@ -198,9 +204,9 @@ Once the workflow is done, you'll find the disk images either in your S3 bucket 
 
 This template comes with the necessary tooling to index your image on [artifacthub.io](https://artifacthub.io). Use the `artifacthub-repo.yml` file at the root to verify yourself as the publisher. This is important to you for a few reasons:
 
-- The value of artifacthub is it's one place for people to index their custom images, and since we depend on each other to learn, it helps grow the community. 
+- The value of artifacthub is it's one place for people to index their custom images, and since we depend on each other to learn, it helps grow the community.
 - You get to see your pet project listed with the other cool projects in Cloud Native.
-- Since the site puts your README front and center, it's a good way to learn how to write a good README, learn some marketing, finding your audience, etc. 
+- Since the site puts your README front and center, it's a good way to learn how to write a good README, learn some marketing, finding your audience, etc.
 
 [Discussion Thread](https://universal-blue.discourse.group/t/listing-your-custom-image-on-artifacthub/6446)
 
@@ -211,6 +217,7 @@ The `Justfile` contains various commands and configurations for building and man
 ## Required Utilities
 
 Container build:
+
 - [just](https://just.systems/man/en/introduction.html)
 - [podman](https://docs.podman.io/en/latest)
 - [jq](https://jqlang.org)
@@ -218,6 +225,7 @@ Container build:
 These are usually preinstalled on Universal Blue's Bootc Images.
 
 Linting:
+
 - shfmt
 - shellcheck
 
@@ -242,14 +250,17 @@ just build $target_image $tag
 ```
 
 Arguments:
+
 - `$target_image`: The tag you want to apply to the image (default: `$image_name`).
 - `$tag`: The tag for the image (default: `$default_tag`).
 
 ### Rechunking
+
 We can flatten the layers of container images to make sure there isn't a single huge layer when your image gets published.
 This does not make your image faster to download, just provides better resumability.
 
 #### `just ostree-rechunk`
+
 Rechunks the existing Image with [rpm-ostree](https://coreos.github.io/rpm-ostree/build-chunked-oci/)
 
 ```bash
@@ -257,6 +268,7 @@ just ostree-rechunk $target_image $tag
 ```
 
 #### `just rechunk`
+
 Rechunks the existing Image with [chunkah](https://github.com/coreos/chunkah), this is probably gonna be the default here at some point, try it out, it's cool.
 
 ```bash
