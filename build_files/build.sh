@@ -13,7 +13,11 @@ cp -avf "/ctx/system_files"/. /
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-dnf5 install -y tmux
+dnf5 install -y tmux fish android-tools bat lsd \
+                docker-compose podman-docker \
+                libatomic # Dependency for nodejs
+
+
 
 # Use a COPR Example:
 #
@@ -22,6 +26,12 @@ dnf5 install -y tmux
 # Disable COPRs so they don't end up enabled on the final image:
 # dnf5 -y copr disable ublue-os/staging
 
+
+# mise installation
+curl -fsSL https://mise.run | MISE_INSTALL_PATH=/usr/bin/mise sh \
+            && rm -rf /root/.local/share/mise /root/.local/bin/mise
+
 #### Example for enabling a System Unit File
 
+systemctl disable bootc-fetch-apply-updates.timer
 systemctl enable podman.socket
