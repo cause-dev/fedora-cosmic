@@ -4,7 +4,7 @@ COPY build_files /
 COPY system_files /system_files
 
 # Base Image
-FROM quay.io/fedora-ostree-desktops/cosmic-atomic:latest
+FROM quay.io/fedora-ostree-desktops/cosmic-atomic:45
 
 
 ### [IM]MUTABLE /opt
