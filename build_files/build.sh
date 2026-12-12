@@ -38,8 +38,9 @@ mkdir -p "/usr/share/fonts/nerd-fonts/${FONT_NAME}"
 curl -fsSL "https://github.com/${NERD_FONT_REPO}/releases/latest/download/${FONT_NAME}.tar.xz" \
   | tar -xJ -C "/usr/share/fonts/nerd-fonts/${FONT_NAME}" --wildcards '*.ttf'
 
+# Remove packages
+dnf5 remove -y cosmic-player
 
-#### Example for enabling a System Unit File
-
+# Enable unit files
 systemctl disable bootc-fetch-apply-updates.timer
 systemctl enable podman.socket
